@@ -8,5 +8,6 @@
     "m17n_hi_vedmata",
     "m17n_hi_inscript2"
   ],
-  "currentIM": "m17n_hi_itrans"
+  "panelWidth": 600,
+  "panelHeight": 400
 }
