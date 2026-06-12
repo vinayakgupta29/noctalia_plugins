@@ -43,12 +43,13 @@ The project was developed with Qt/QML and Quickshell, with assistance from Antig
 Clone the repository:
 
 ```bash
-git clone <repository-url>
+git clone https://github.com/vinayakgupta29/noctalia_plugins
 ```
 
 Move the `inputmethod` directory into your Noctalia plugins directory:
 
 ```bash
+cd noctalia_plugins
 mkdir -p ~/.config/noctalia/plugins
 cp -r inputmethod ~/.config/noctalia/plugins/
 ```
