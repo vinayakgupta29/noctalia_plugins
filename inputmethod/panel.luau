@@ -1,6 +1,15 @@
 --!strict
+local DEFAULT_IMS = {
+  "keyboard-us",
+  "m17n_hi_itrans",
+  "m17n_sa_itrans",
+  "mozc",
+  "m17n_hi_vedmata",
+  "m17n_hi_inscript2",
+}
+
 local currentIm = "keyboard-us"
-local imList = {}
+local imList = DEFAULT_IMS
 
 local function switchIm(imName: string)
   currentIm = imName
@@ -16,11 +25,12 @@ end
 
 local function renderPanel()
   local rows = {}
-  local count = #imList
+  local list = (#imList > 0) and imList or DEFAULT_IMS
+  local count = #list
 
   for i = 1, count, 2 do
-    local im1 = imList[i]
-    local im2 = imList[i + 1]
+    local im1 = list[i]
+    local im2 = list[i + 1]
 
     local rowButtons = {}
     if im1 then
@@ -65,7 +75,12 @@ end
 
 function onOpen()
   currentIm = noctalia.state.get("current_im") or currentIm
-  imList = noctalia.state.get("ims") or imList
+  local stateIms = noctalia.state.get("ims")
+  if stateIms and typeof(stateIms) == "table" and #stateIms > 0 then
+    imList = stateIms
+  else
+    imList = DEFAULT_IMS
+  end
   renderPanel()
 end
 
@@ -77,7 +92,7 @@ noctalia.state.watch("current_im", function(val)
 end)
 
 noctalia.state.watch("ims", function(val)
-  if val and typeof(val) == "table" then
+  if val and typeof(val) == "table" and #val > 0 then
     imList = val
     renderPanel()
   end

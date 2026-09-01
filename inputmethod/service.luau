@@ -8,13 +8,17 @@ local DEFAULT_IMS = {
   "m17n_hi_inscript2",
 }
 
+local function trim(s: string): string
+  return (string.gsub(s, "^%s*(.-)%s*$", "%1"))
+end
+
 local function fetchAvailableIms()
   local profileCmd = "awk -F= 'BEGIN { IGNORECASE=1 } /^Name=/ && $0 !~ /Default/ { print $2 }' \"$HOME/.config/fcitx5/profile\""
   noctalia.runAsync(profileCmd, function(result)
     if result.exitCode == 0 and #result.stdout > 0 then
       local ims = {}
       for line in string.gmatch(result.stdout, "[^\r\n]+") do
-        local trimmed = noctalia.trim(line)
+        local trimmed = trim(line)
         if #trimmed > 0 then
           table.insert(ims, trimmed)
         end
@@ -34,7 +38,7 @@ end
 local function fetchCurrentIm()
   noctalia.runAsync("/usr/bin/fcitx5-remote -n", function(result)
     if result.exitCode == 0 then
-      local current = noctalia.trim(result.stdout)
+      local current = trim(result.stdout)
       if #current > 0 then
         noctalia.state.set("current_im", current)
       end

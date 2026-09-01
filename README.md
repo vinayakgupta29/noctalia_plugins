@@ -43,7 +43,7 @@ Add this repository URL in Noctalia Settings → Plugins (or add to your sources
 https://github.com/vinayakgupta29/noctalia_plugins
 ```
 
-Noctalia will automatically discover the plugin from `catalog.toml` / `catalogue.toml` and allow one-click installation and updates.
+Noctalia will automatically discover the plugin from `catalog.toml` and allow one-click installation and updates.
 
 ### Option 2: Manual Installation
 
