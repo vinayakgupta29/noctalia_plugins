@@ -35,7 +35,7 @@ placement                 = "floating"
 position                  = "auto"
 open_near_click           = true
 keyboard_focus            = "none"
-dismiss_on_outside_click  = true
+dismiss_on_outside_click  = false
 
 [[service]]
 id    = "service"
