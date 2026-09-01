@@ -24,9 +24,9 @@ local function switchIm(imName: string)
 end
 
 local function renderPanel()
-  local rows = {}
   local list = (#imList > 0) and imList or DEFAULT_IMS
   local count = #list
+  local rows = {}
 
   for i = 1, count, 2 do
     local im1 = list[i]
@@ -37,8 +37,10 @@ local function renderPanel()
       table.insert(rowButtons, ui.button({
         key = im1,
         text = string.upper(im1),
-        flexGrow = 1,
-        controlSize = "md",
+        fontSize = 12,
+        contentAlign = "center",
+        width = 175,
+        height = 38,
         variant = (im1 == currentIm) and "primary" or "default",
         selected = (im1 == currentIm),
         onClick = function()
@@ -51,25 +53,37 @@ local function renderPanel()
       table.insert(rowButtons, ui.button({
         key = im2,
         text = string.upper(im2),
-        flexGrow = 1,
-        controlSize = "md",
+        fontSize = 12,
+        contentAlign = "center",
+        width = 175,
+        height = 38,
         variant = (im2 == currentIm) and "primary" or "default",
         selected = (im2 == currentIm),
         onClick = function()
           switchIm(im2)
         end,
       }))
+    else
+      -- Maintain exact 2-column symmetry if count is odd
+      table.insert(rowButtons, ui.box({
+        width = 175,
+        height = 38,
+        fill = "transparent",
+      }))
     end
 
     table.insert(rows, ui.row({
-      gap = 6,
+      gap = 8,
       fill = true,
+      justify = "space_between",
+      align = "center",
     }, rowButtons))
   end
 
   panel.render(ui.scroll({
-    padding = 8,
-    gap = 6,
+    padding = 12,
+    gap = 8,
+    fill = true,
   }, rows))
 end
 

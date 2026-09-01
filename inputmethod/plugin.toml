@@ -29,13 +29,13 @@ entry = "widget.luau"
 [[panel]]
 id                        = "panel"
 entry                     = "panel.luau"
-width                     = 320
-height                    = 140
-placement                 = "floating"
-position                  = "auto"
-open_near_click           = true
-keyboard_focus            = "none"
-dismiss_on_outside_click  = false
+width                     = 390
+height                    = 175
+placement                 = "attached"
+position                  = "center"
+open_near_click           = false
+dismiss_on_outside_click  = true
+keyboard_focus            = "on_demand"
 
 [[service]]
 id    = "service"
