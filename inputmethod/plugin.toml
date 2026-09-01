@@ -1,0 +1,42 @@
+id          = "vinayakgupta29/inputmethod"
+name        = "Input Method"
+version     = "1.0.0"
+plugin_api  = 28
+author      = "Vinayak Gupta"
+license     = "GPL-3.0-only"
+icon        = "language"
+description = "Select and display fcitx5 input methods."
+tags        = ["bar", "panel", "productivity", "utilities"]
+dependencies = ["fcitx5"]
+
+[[setting]]
+key             = "poll_interval_ms"
+type            = "int"
+label_key       = "settings.poll_interval.label"
+description_key = "settings.poll_interval.description"
+default         = 1000
+min             = 250
+max             = 10000
+
+[[widget]]
+id    = "inputmethod"
+entry = "widget.luau"
+
+  [widget.actions]
+  left  = "panel-toggle vinayakgupta29/inputmethod:panel"
+  right = "panel-toggle vinayakgupta29/inputmethod:panel"
+
+[[panel]]
+id                        = "panel"
+entry                     = "panel.luau"
+width                     = 320
+height                    = 140
+placement                 = "floating"
+position                  = "auto"
+open_near_click           = true
+keyboard_focus            = "none"
+dismiss_on_outside_click  = true
+
+[[service]]
+id    = "service"
+entry = "service.luau"

@@ -1,0 +1,4 @@
+{
+  "settings.poll_interval.label": "Poll Interval (ms)",
+  "settings.poll_interval.description": "Interval in milliseconds to check active Fcitx5 input method."
+}

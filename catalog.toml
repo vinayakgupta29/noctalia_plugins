@@ -1,0 +1,15 @@
+# Noctalia plugins catalog.
+# Index of every plugin this source repository ships.
+
+[[plugin]]
+id = "vinayakgupta29/inputmethod"
+name = "Input Method"
+version = "1.0.0"
+author = "Vinayak Gupta"
+license = "GPL-3.0-only"
+icon = "language"
+description = "Select and display fcitx5 input methods."
+deprecated = false
+plugin_api = 28
+tags = ["bar", "panel", "productivity", "utilities"]
+dependencies = ["fcitx5"]

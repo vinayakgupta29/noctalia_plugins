@@ -1,173 +1,110 @@
-# Input-Method
+# Input-Method (Noctalia v5+)
 
-A lightweight input method switcher widget for Noctalia Shell built with Qt/QML and Quickshell.
+A lightweight input method switcher widget and panel for [Noctalia Shell](https://noctalia.dev) built with Luau and Declarative UI.
+
+> [!NOTE]
+> Looking for the legacy Noctalia v4 (Quickshell/QML) plugin? Switch to the [`noctalia-v4`](https://github.com/vinayakgupta29/noctalia_plugins/tree/noctalia-v4) branch or check the [`v4-legacy`](https://github.com/vinayakgupta29/noctalia_plugins/releases/tag/v4-legacy) tag.
+
+---
 
 ## Overview
 
-`Input-Method` was created to make switching between multiple input methods faster and more convenient for multilingual users.
+`Input-Method` was created to make switching between multiple input methods faster and more convenient for multilingual users directly from Noctalia Shell.
 
-While Fcitx already provides input method management, changing input methods often requires opening the Fcitx GUI or remembering keyboard shortcuts. For users who regularly switch between several languages and writing systems, this can interrupt workflow and reduce productivity.
-
-This plugin integrates directly into Noctalia Shell as a widget, allowing quick input method switching from the shell itself.
-
-The project was developed with Qt/QML and Quickshell, with assistance from Antigravity during development.
+While Fcitx provides input method management, switching often requires remembering multiple shortcut keys or opening GUI config tools. This plugin embeds seamlessly into Noctalia Shell as a bar widget and a quick-access panel with 2-column input method selection.
 
 ---
 
 ## Features
 
-* Simple widget-based input method switching
-* Integrated directly into Noctalia Shell
-* Designed for multilingual typing workflows
-* Eliminates the need to open the Fcitx GUI repeatedly
-* Lightweight Qt/QML implementation
+* **Bar Widget**: Displays language icon and tooltip with the currently active input method.
+* **Declarative UI Panel**: 2-column grid to quickly select and switch input methods.
+* **Focus Retention**: Uses `keyboard_focus = "none"` so selecting an input method does not steal focus from your active typing window.
+* **Automatic Discovery**: Discovers configured input methods from your Fcitx5 profile (`~/.config/fcitx5/profile`) with fallback to standard defaults.
+* **Lightweight**: Built on Noctalia v5+'s native Luau runtime and declarative UI framework.
 
 ---
 
 ## Requirements
 
-### Operating System
-
-* Arch Linux
-
-### Dependencies
-
-* Fcitx
-* Noctalia Shell
-* Quickshell
+* **OS**: Linux (Arch Linux or any Wayland compositor running Noctalia)
+* **Shell**: [Noctalia Shell v5+](https://docs.noctalia.dev)
+* **Input Method Engine**: [Fcitx5](https://fcitx-im.org/) (`fcitx5-remote`)
 
 ---
 
 ## Installation
 
-Clone the repository:
+### Option 1: Import via Noctalia Plugin Catalogue (Recommended)
+
+Add this repository URL in Noctalia Settings → Plugins (or add to your sources):
+
+```text
+https://github.com/vinayakgupta29/noctalia_plugins
+```
+
+Noctalia will automatically discover the plugin from `catalog.toml` / `catalogue.toml` and allow one-click installation and updates.
+
+### Option 2: Manual Installation
+
+Clone this repository and copy the `inputmethod` folder into your local Noctalia plugins directory:
 
 ```bash
 git clone https://github.com/vinayakgupta29/noctalia_plugins
+mkdir -p ~/.local/share/noctalia/plugins
+cp -r noctalia_plugins/inputmethod ~/.local/share/noctalia/plugins/
 ```
 
-Move the `inputmethod` directory into your Noctalia plugins directory:
-
-```bash
-cd noctalia_plugins
-mkdir -p ~/.config/noctalia/plugins
-cp -r inputmethod ~/.config/noctalia/plugins/
-```
-
-The final directory structure should look like:
+The resulting directory structure:
 
 ```text
-~/.config/noctalia/plugins/
+~/.local/share/noctalia/plugins/
 └── inputmethod/
+    ├── plugin.toml
+    ├── service.luau
+    ├── widget.luau
+    ├── panel.luau
+    └── translations/
+        └── en.json
 ```
-
-Restart Noctalia Shell if required.
 
 ---
 
 ## Configuration
 
-Currently the widget is designed to work with Fcitx and listens for the following hardcoded input methods:
+Enable the widget in your Noctalia bar configuration:
 
-```json
-{
-  "ims": [
-    "keyboard-us",
-    "m17n_hi_itrans",
-    "m17n_sa_itrans",
-    "mozc",
-    "m17n_hi_vedmata",
-    "m17n_hi_inscript2"
-  ]
-}
+```toml
+[widget.inputmethod]
+type = "vinayakgupta29/inputmethod:inputmethod"
 ```
 
-### Included Input Methods
+Or add `"vinayakgupta29/inputmethod:inputmethod"` to your bar's widget list in the Noctalia settings GUI.
 
-| Input Method      | Description      |
-| ----------------- | ---------------- |
-| keyboard-us       | English (US)     |
-| m17n_hi_itrans    | Hindi ITRANS     |
-| m17n_sa_itrans    | Sanskrit ITRANS  |
-| mozc              | Japanese Input   |
-| m17n_hi_vedmata   | Hindi Vedmata    |
-| m17n_hi_inscript2 | Hindi InScript 2 |
+### Settings
+
+* **Poll Interval (`poll_interval_ms`)**: Frequency to check the active input method (default: `1000` ms). Configurable in Noctalia Settings → Plugins.
 
 ---
 
 ## Screenshots
 
 ### Widget in Action
-
-
 ![Input Method Widget](./screenshots/2026-06-12-062212_hyprshot.png)
 
 ### Switching Input Methods
-
-
 ![Switching Input Methods](./screenshots/2026-06-12-062226_hyprshot.png)
-
-
----
-
-## Why This Exists
-
-As someone who frequently types in multiple languages, constantly opening the Fcitx configuration window became inconvenient. Keyboard shortcuts worked, but they were not ideal when juggling several input methods.
-
-This widget provides a more discoverable and convenient interface directly inside Noctalia Shell, making language switching much smoother during day-to-day use.
-
----
-
-## Limitations
-
-Current limitations include:
-
-* Supports only Fcitx-based input methods
-* Input method list is hardcoded
-* New input methods must be manually added to the source code
-* No automatic discovery of installed input methods
-
----
-
-## Roadmap
-
-Planned improvements:
-
-* [ ] Dynamic detection of installed input methods
-* [ ] Remove hardcoded input method list
-* [ ] Support additional input method frameworks beyond Fcitx
-* [ ] Improved configuration options
-* [ ] Better customization and theming support
 
 ---
 
 ## Technology Stack
 
-* Qt/QML
-* Quickshell
-* Fcitx
-* Noctalia Shell
-
----
-
-## Contributing
-
-Contributions, bug reports, and feature suggestions are welcome.
-
-If you have ideas for supporting additional input frameworks or improving the widget's usability, feel free to open an issue or submit a pull request.
+* **Runtime**: Luau (Noctalia v5+)
+* **UI**: Noctalia Declarative UI (`ui.*`, `barWidget.*`, `panel.*`)
+* **Backend**: Fcitx5 (`fcitx5-remote`)
 
 ---
 
 ## License
-    
-    GPLv3
 
----
-
-## Acknowledgements
-
-* Noctalia Shell
-* Quickshell
-* Fcitx
-* Antigravity for development assistance
-
+GPL-3.0-only
