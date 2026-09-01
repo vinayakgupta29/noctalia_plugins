@@ -1,6 +1,6 @@
 id          = "vinayakgupta29/inputmethod"
 name        = "Input Method"
-version     = "1.0.0"
+version     = "2.0.0"
 plugin_api  = 28
 author      = "Vinayak Gupta"
 license     = "GPL-3.0-only"
@@ -35,7 +35,7 @@ placement                 = "floating"
 position                  = "auto"
 open_near_click           = true
 keyboard_focus            = "none"
-dismiss_on_outside_click  = true
+dismiss_on_outside_click  = false
 
 [[service]]
 id    = "service"
